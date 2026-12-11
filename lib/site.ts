@@ -1,8 +1,8 @@
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const siteConfig = {
-  name: "Your Name",
-  isPlaceholderName: true,
+  name: "洛克Sammy",
+  isPlaceholderName: false,
   description:
     "学习并用 AI 构建真实产品，探索 AI 工具、游戏与情绪体验。公开项目进展、部分源码与构建过程中的收获。",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",

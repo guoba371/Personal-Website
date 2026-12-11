@@ -34,8 +34,8 @@ npm run check
 
 编辑 `lib/site.ts`：
 
-- `name`：公开网名或品牌名。
-- `isPlaceholderName`：替换品牌后改为 `false`。
+- `name`：公开网名或品牌名（当前为 `洛克Sammy`）。
+- `isPlaceholderName`：替换品牌后改为 `false`（当前已完成）。
 - `github`：完整 GitHub 地址。
 - `email`：希望公开的联系邮箱；不公开则保留空字符串。
 - `NEXT_PUBLIC_SITE_URL`：正式网站地址，用于 canonical、sitemap 和 RSS。
