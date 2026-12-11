@@ -19,6 +19,7 @@
 - GitHub Pages：`https://guoba371.github.io/Personal-Website/`
 - 推送 `main` 后由 `.github/workflows/deploy-pages.yml` 自动构建发布。
 - 静态导出使用 `NEXT_PUBLIC_BASE_PATH=/Personal-Website`；本地开发不设置该变量。
+- 首次部署需仓库管理员在 Settings → Pages 将 Source 设为 GitHub Actions；Actions 令牌无权代开 Pages 站点。
 
 ## 上线前必须处理
 
