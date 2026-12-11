@@ -17,7 +17,7 @@ export default function AboutPage() {
       </header>
       <div className="about-content">
         <section>
-          <h2>你好，欢迎来到我的小站。</h2>
+          <h2>你好，我是洛克Sammy。</h2>
           <p>我正在学习如何用 AI 构建真实的产品，探索 AI 工具、游戏、小工具与情绪体验。比起追逐每一个新概念，我更关心它们能不能变成一个真正可用、能解决问题的作品。</p>
           <p>这个网站是我的长期主页，也是这些项目的总入口。我会在这里记录产品的进展、公开部分源码，并写下构建过程中的收获与踩坑。</p>
         </section>
