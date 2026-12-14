@@ -379,7 +379,11 @@ svg { display: block; }
 
 @media (max-width: 380px) {
   .site-shell { padding: 0 16px; }
-  .wordmark { gap: 7px; font-size: 16px; }
+  .wordmark { gap: 7px; font-size: 16px; white-space: nowrap; }
+}
+
+@media (max-width: 340px) {
+  .wordmark > span:nth-child(2) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

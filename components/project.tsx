@@ -22,12 +22,30 @@ export function ProjectRow({ project }: { project: Project }) {
   );
 }
 
+const stageIndex: Record<Project["status"], number> = { idea: 0, building: 2, live: 3, archived: 3 };
+const stageLine: Record<Project["status"], string> = {
+  idea: "先找到一个值得解决的真实问题。",
+  building: "正在把想法做成可用的原型。",
+  live: "已经上线，继续打磨真实体验。",
+  archived: "项目已归档，过程仍然保留。",
+};
+const stageNote: Record<Project["status"], string> = {
+  idea: "方向已定 / 问题探索中 / 尚未开发",
+  building: "原型构建中 / 持续验证",
+  live: "已上线 / 持续迭代",
+  archived: "已归档 / 停止更新",
+};
+const steps = ["方向", "问题", "原型", "产品"];
+
 export function ProjectVisual({ project }: { project: Project }) {
+  const status = projectStatuses[project.status];
+  const current = stageIndex[project.status];
+
   return (
-    <div className="project-visual" role="img" aria-label={`${project.name}当前状态：${projectStatuses[project.status].label}。方向已确定，正在寻找值得解决的具体问题，尚未开始开发。`}>
+    <div className="project-visual" role="img" aria-label={`${project.name}当前状态：${status.label}。${project.details.progress}`}>
       <div className="visual-toolbar">
-        <span className="visual-name">AI TOOLS · 01</span>
-        <span className="visual-state">探索中</span>
+        <span className="visual-name">{project.slug.toUpperCase()}</span>
+        <span className="visual-state">{status.label}</span>
       </div>
       <div className="visual-center">
         <svg className="visual-mark" viewBox="0 0 80 80" fill="none" aria-hidden="true">
@@ -35,16 +53,15 @@ export function ProjectVisual({ project }: { project: Project }) {
           <path d="M40 27v26M27 40h26" stroke="currentColor" />
           <circle cx="40" cy="40" r="32" stroke="currentColor" strokeOpacity=".25" strokeDasharray="2 5" />
         </svg>
-        <p>先找到一个值得解决的真实问题。</p>
-        <span>方向已定 / 问题探索中 / 尚未开发</span>
+        <p>{stageLine[project.status]}</p>
+        <span>{stageNote[project.status]}</span>
       </div>
       <div className="visual-progress">
-        <div className="progress-line"><span /></div>
+        <div className="progress-line"><span style={{ width: `${(current + 1) * 23}%` }} /></div>
         <div className="progress-labels">
-          <span className="is-current">方向</span>
-          <span>问题</span>
-          <span>原型</span>
-          <span>产品</span>
+          {steps.map((step, index) => (
+            <span key={step} className={index === current ? "is-current" : undefined}>{step}</span>
+          ))}
         </div>
       </div>
     </div>
