@@ -7,6 +7,13 @@ export const metadata: Metadata = {
   alternates: { canonical: withBasePath("/about") },
 };
 
+const aboutLines = [
+  { label: "正在做", text: "用 AI 做真实可用的产品，从 AI 工具站开始，之后想试试游戏、小工具和情绪体验。" },
+  { label: "怎么做", text: "先找到值得解决的具体问题，再决定产品形态和技术。" },
+  { label: "怎么记录", text: "公开进展、收获和踩坑，不把未完成的想法包装成成果。" },
+  { label: "这个网站", text: "所有项目和构建记录的总入口，也是我长期维护的个人主页。" },
+];
+
 export default function AboutPage() {
   return (
     <div className="about-page">
@@ -18,19 +25,24 @@ export default function AboutPage() {
       <div className="about-content">
         <section>
           <h2>你好，我是洛克Sammy。</h2>
-          <p>我正在学习如何用 AI 构建真实的产品，探索 AI 工具、游戏、小工具与情绪体验。比起追逐每一个新概念，我更关心它们能不能变成一个真正可用、能解决问题的作品。</p>
-          <p>这个网站是我的长期主页，也是这些项目的总入口。我会在这里记录产品的进展、公开部分源码，并写下构建过程中的收获与踩坑。</p>
+          <p className="about-lead">正在学习用 AI 做产品，喜欢把想法做成真正能用的东西。</p>
+          <p>比起追逐每一个新概念，我更关心它能不能解决一个具体的问题。所以这里不会预设专家身份，也不急着把构想包装成成果，只把每一步真实的过程留下来。</p>
         </section>
-        <section className="principles-section">
-          <h2>我如何构建</h2>
-          <div className="principle"><h3>从问题开始</h3><p>先找到值得解决的具体问题，再选择工具和技术。</p></div>
-          <div className="principle"><h3>做出真实的东西</h3><p>不止于构想和演示，让产品能够被使用、被验证。</p></div>
-          <div className="principle"><h3>公开真实的过程</h3><p>分享进展，也保留失败和修正，不包装未知的部分。</p></div>
+        <section className="about-lines" aria-label="关于我的几件事">
+          {aboutLines.map((line) => (
+            <div className="about-line" key={line.label}>
+              <h3>{line.label}</h3>
+              <p>{line.text}</p>
+            </div>
+          ))}
         </section>
         <section className="contact-section">
-          <div><h2>一起交流。</h2><p>如果你也在用 AI 构建产品，或者对这里的项目有想法，欢迎联系。</p></div>
+          <div>
+            <h2>一起交流。</h2>
+            <p>如果你也在用 AI 构建产品，或者对这里的项目有想法，欢迎来 GitHub 找我。</p>
+          </div>
           <div className="contact-links">
-            {siteConfig.github ? <a className="button button-primary" href={siteConfig.github} target="_blank" rel="noreferrer">在 GitHub 找到我 ↗</a> : <div className="contact-placeholder"><strong>联系渠道待添加</strong><span>GitHub 与常用联系方式将在提供后展示。</span></div>}
+            {siteConfig.github && <a className="button button-primary" href={siteConfig.github} target="_blank" rel="noreferrer">在 GitHub 找到我 <span aria-hidden="true">↗</span></a>}
             {siteConfig.email && <a className="text-link" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>}
           </div>
         </section>

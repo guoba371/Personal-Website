@@ -13,11 +13,12 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero-availability"><span className="availability-dot" aria-hidden="true" />公开构建中</div>
-        <h1>Building with AI.<br /><span>Learning in public.</span></h1>
-        <p className="hero-intro">学习并用 AI 构建真实产品，探索工具、游戏与情绪体验。<br className="desktop-break" />在这里记录项目进展，分享过程中的收获与踩坑。</p>
+        <h1>你好，我是<br /><span>洛克Sammy。</span></h1>
+        <p className="hero-role"><span className="hero-role-en">Building with AI</span>正在学习用 AI 做产品</p>
+        <p className="hero-intro">从一个真实问题出发，做出真正可用的小工具、游戏与情绪体验。<br className="desktop-break" />这里记录项目的每一步进展，也写下过程中的收获与踩坑。</p>
         <div className="hero-actions">
-          <Link className="button button-primary" href="/projects">查看项目 <span aria-hidden="true">↗</span></Link>
-          <Link className="button button-secondary" href="/notes">关注构建进展</Link>
+          <Link className="button button-primary" href="/projects">看看当前项目 <span aria-hidden="true">↗</span></Link>
+          <Link className="button button-secondary" href="/notes">读构建动态</Link>
         </div>
         <div className="hero-coordinate" aria-hidden="true"><span />从一个想法，到真正可用的产品。</div>
       </section>
@@ -30,7 +31,7 @@ export default function Home() {
               <div className="featured-meta"><span>{project.category}</span><StatusBadge status={project.status} /></div>
               <h3 id="featured-heading"><Link href={`/projects/${project.slug}`}>{project.name}</Link></h3>
               <p>{project.tagline}</p>
-              <Link className="text-link" href={`/projects/${project.slug}`}>查看项目构想 <span aria-hidden="true">↗</span></Link>
+              <Link className="text-link" href={`/projects/${project.slug}`}>了解这个项目 <span aria-hidden="true">↗</span></Link>
             </div>
             <ProjectVisual project={project} />
           </div>

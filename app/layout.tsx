@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { MobileMenu } from "@/components/mobile-menu";
+import { DesktopNav } from "@/components/desktop-nav";
 import { getContentEntries } from "@/lib/content";
 import { siteConfig, withBasePath } from "@/lib/site";
 import "./globals.css";
@@ -62,11 +63,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <span>{siteConfig.name}</span>
                 {siteConfig.isPlaceholderName && <span className="sr-only">（临时占位品牌名）</span>}
               </Link>
-              <nav className="desktop-nav" aria-label="主导航">
-                {navigation.map((item) => (
-                  <Link key={item.href} href={item.href}>{item.label}</Link>
-                ))}
-              </nav>
+              <DesktopNav navigation={navigation} />
               <div className="header-actions">
                 <ThemeToggle />
                 <MobileMenu navigation={navigation} />
@@ -87,15 +84,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   </div>
                   <div>
                     <p className="footer-label">保持联系</p>
-                    {siteConfig.github ? (
+                    {siteConfig.github && (
                       <a href={siteConfig.github} target="_blank" rel="noreferrer">GitHub</a>
-                    ) : (
-                      <span className="placeholder-link">GitHub 待添加</span>
                     )}
-                    {siteConfig.email ? (
+                    {siteConfig.email && (
                       <a href={`mailto:${siteConfig.email}`}>发送邮件</a>
-                    ) : (
-                      <span className="placeholder-link">联系方式待添加</span>
                     )}
                     <Link href="/feed.xml">RSS 订阅</Link>
                   </div>

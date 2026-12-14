@@ -1,27 +1,24 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { getPublishedProjects, type ProjectCategory, type ProjectStatus } from "@/lib/projects";
+import { useState } from "react";
+import { getPublishedProjects, projectStatuses, type ProjectCategory, type ProjectStatus } from "@/lib/projects";
 import { ProjectRow } from "@/components/project";
 
 type Filter = "全部" | ProjectCategory | ProjectStatus;
+
+const projects = getPublishedProjects();
+// Only offer filters that can return a project, so every option leads somewhere.
 const filters: { value: Filter; label: string }[] = [
   { value: "全部", label: "全部项目" },
-  { value: "AI 工具", label: "AI 工具" },
-  { value: "AI 游戏", label: "AI 游戏" },
-  { value: "AI 小工具", label: "AI 小工具" },
-  { value: "AI 情绪产品", label: "AI 情绪产品" },
-  { value: "idea", label: "构想中" },
-  { value: "building", label: "构建中" },
-  { value: "live", label: "已上线" },
+  ...Array.from(new Set(projects.map((project) => project.category))).map((category) => ({ value: category as Filter, label: category })),
+  ...Array.from(new Set(projects.map((project) => project.status))).map((status) => ({ value: status as Filter, label: projectStatuses[status].label })),
 ];
 
 export function ProjectFilters() {
   const [filter, setFilter] = useState<Filter>("全部");
-  const projects = getPublishedProjects();
-  const filtered = useMemo(() => projects.filter((project) =>
+  const filtered = projects.filter((project) =>
     filter === "全部" || project.category === filter || project.status === filter
-  ), [projects, filter]);
+  );
 
   return (
     <section className="projects-catalog" aria-label="项目列表">

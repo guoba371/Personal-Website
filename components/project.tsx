@@ -24,10 +24,10 @@ export function ProjectRow({ project }: { project: Project }) {
 
 export function ProjectVisual({ project }: { project: Project }) {
   return (
-    <div className="project-visual" role="img" aria-label={`${project.name}当前状态：${projectStatuses[project.status].label}。产品方向已确定，具体问题与功能待探索。`}>
+    <div className="project-visual" role="img" aria-label={`${project.name}当前状态：${projectStatuses[project.status].label}。方向已确定，正在寻找值得解决的具体问题，尚未开始开发。`}>
       <div className="visual-toolbar">
-        <span className="visual-name">AI TOOLBOX</span>
-        <span className="visual-state">EXPLORING</span>
+        <span className="visual-name">AI TOOLS · 01</span>
+        <span className="visual-state">探索中</span>
       </div>
       <div className="visual-center">
         <svg className="visual-mark" viewBox="0 0 80 80" fill="none" aria-hidden="true">
@@ -35,8 +35,8 @@ export function ProjectVisual({ project }: { project: Project }) {
           <path d="M40 27v26M27 40h26" stroke="currentColor" />
           <circle cx="40" cy="40" r="32" stroke="currentColor" strokeOpacity=".25" strokeDasharray="2 5" />
         </svg>
-        <p>从一个值得解决的问题开始。</p>
-        <span>产品构想 / 尚未开发</span>
+        <p>先找到一个值得解决的真实问题。</p>
+        <span>方向已定 / 问题探索中 / 尚未开发</span>
       </div>
       <div className="visual-progress">
         <div className="progress-line"><span /></div>

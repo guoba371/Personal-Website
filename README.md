@@ -28,7 +28,7 @@ npm run check
 - 文章存在时自动显示导航入口；草稿不进入页面、静态路由或 RSS。
 - AI 工具站为真实的“构想中”项目，没有虚构功能、进度或上线链接。
 
-**尚未提供的品牌名、GitHub 和联系方式保持占位状态。当前尚未部署公网。**
+**网站已部署到 GitHub Pages；GitHub 联系方式已接入，公开邮箱仍为可选项。**
 
 ## 更新个人资料
 
@@ -36,11 +36,9 @@ npm run check
 
 - `name`：公开网名或品牌名（当前为 `洛克Sammy`）。
 - `isPlaceholderName`：替换品牌后改为 `false`（当前已完成）。
-- `github`：完整 GitHub 地址。
-- `email`：希望公开的联系邮箱；不公开则保留空字符串。
+- `github`：完整 GitHub 地址（当前为 `https://github.com/guoba371`）。
+- `email`：希望公开的联系邮箱；不公开则保留空字符串，页面只在填写后显示邮件入口。
 - `NEXT_PUBLIC_SITE_URL`：正式网站地址，用于 canonical、sitemap 和 RSS。
-
-未提供社交链接时，页脚会明确显示待添加状态，不生成无效链接。正式上线前必须替换品牌名并添加至少一种有效联系渠道。
 
 ## 添加或更新项目
 

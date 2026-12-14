@@ -8,7 +8,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "zh-CN",
   email: "",
-  github: "",
+  github: "https://github.com/guoba371",
   navigation: [
     { label: "项目", href: "/projects" },
     { label: "动态", href: "/notes" },

@@ -9,6 +9,7 @@ type NavigationItem = { label: string; href: string };
 export function MobileMenu({ navigation }: { navigation: readonly NavigationItem[] }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const currentPath = pathname.replace(/\/+$/, "") || "/";
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -62,7 +63,7 @@ export function MobileMenu({ navigation }: { navigation: readonly NavigationItem
       {open && (
         <nav id="mobile-navigation" className="mobile-nav" aria-label="移动端导航">
           {navigation.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
+            <Link key={item.href} href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>
               {item.label}
               <span aria-hidden="true">↗</span>
             </Link>
